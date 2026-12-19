@@ -1,171 +1,97 @@
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Study Tool</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VEXOO | اطلب موقعك</title>
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;font-family:Arial,sans-serif;
-  background:#101827;color:#f8fafc;
-}
-header{text-align:center;padding:35px 15px}
-header h1{font-size:32px;color:#60a5fa}
-header p{color:#aab7ca}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-button{
-  border:0;border-radius:9px;padding:12px 18px;
-  background:#2563eb;color:white;cursor:pointer;
-  font-weight:bold;
-}
-button:hover{background:#1d4ed8}
-main{max-width:750px;margin:25px auto;padding:15px}
-.card{
-  background:#1e293b;border:1px solid #334155;
-  border-radius:15px;padding:25px;margin-bottom:20px;
-}
-h2{color:#93c5fd}
-input{
-  padding:12px;border-radius:8px;border:0;
-  width:100%;margin:10px 0;
-}
-.option{
-  display:block;width:100%;text-align:left;
-  margin:10px 0;background:#334155;
-}
-#feedback{font-weight:bold;margin-top:15px}
-#flashAnswer{display:none;color:#86efac;margin:20px 0}
-footer{text-align:center;color:#94a3b8;padding:25px}
-</style>
+:root{--bg:#090c13;--panel:#141a26;--panel2:#1c2534;--line:#303b4d;--red:#ed2345;--white:#f6f7fb;--muted:#aab4c4;--green:#26c281}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#202a3b 0,transparent 38%),var(--bg);color:var(--white);font:15px/1.65 Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1160px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);background:#0b0f18eF;position:sticky;top:0;z-index:4}.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--red)}.top small{color:var(--muted)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700}.red{background:var(--red);color:white}.ghost{background:#202a39;color:white;border:1px solid var(--line)}.hero{text-align:center;padding:42px 12px 24px}.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);margin:0}.pill{display:inline-block;border:1px solid #653041;background:#321522;color:#ffb4c1;border-radius:99px;padding:4px 12px;margin-bottom:12px}.steps{display:flex;gap:7px;max-width:750px;margin:24px auto;align-items:center}.step{height:6px;flex:1;background:#273142;border-radius:8px}.step.active{background:var(--red)}.section{background:linear-gradient(145deg,#171e2b,#101620);border:1px solid var(--line);border-radius:17px;padding:20px;margin:16px 0}.section h2{margin:0 0 15px;font-size:20px}.sub{color:var(--muted);font-size:13px;margin-top:-8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field label{display:block;color:#c8d0dc;font-size:13px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;background:#0c111a;border:1px solid var(--line);color:white;border-radius:9px;padding:11px;outline:0}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}.options{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px}.opt{display:flex;align-items:center;gap:8px;background:#1b2432;border:1px solid #354154;border-radius:10px;padding:10px;cursor:pointer}.opt input{accent-color:var(--red);width:17px;height:17px}.styles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.style{background:#0c121d;border:1px solid #394456;border-radius:12px;overflow:hidden;cursor:pointer}.style:has(input:checked){border:2px solid var(--red);box-shadow:0 0 0 2px #ed234522}.style input{accent-color:var(--red);margin:10px}.thumb{height:112px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:900;overflow:hidden}.thumb b{font-size:23px;line-height:1.1}.thumb small{font-size:10px;opacity:.85}.t1{background:linear-gradient(135deg,#f2f2f0,#c6d0dc);color:#10141d}.t2{background:linear-gradient(135deg,#0a0d13,#34465d);color:white}.t3{background:linear-gradient(135deg,#e32b49,#10131c);color:white}.t4{background:linear-gradient(135deg,#c2d7e5,#425d78);color:#102033}.t5{background:linear-gradient(135deg,#18130e,#9d7946);color:#f8e6bd}.t6{background:linear-gradient(135deg,#e9d6c7,#b8d1c7);color:#29372f}.t7{background:linear-gradient(135deg,#18123f,#df42ac);color:white}.t8{background:linear-gradient(135deg,#dbe5e9,#8097a2);color:#17242b}.style-title{padding:0 11px 10px;font-weight:700}.style-title small{display:block;color:var(--muted);font-weight:400}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.actions{display:flex;justify-content:space-between;gap:10px;margin:20px 0}.hide{display:none!important}.notice{background:#182d28;border:1px solid #28634f;color:#c7f7e4;padding:12px;border-radius:10px;margin:12px 0}.warn{background:#302619;border:1px solid #74532b;color:#ffe0ae;padding:12px;border-radius:10px;margin:12px 0}.adminbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#202a39;padding:14px;border-radius:12px}.stat strong{font-size:25px;display:block}.orders{display:grid;gap:10px}.order{background:#1b2432;border:1px solid var(--line);border-radius:12px;padding:14px}.orderhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.order pre{white-space:pre-wrap;word-break:break-word;background:#0b1018;padding:12px;border-radius:8px;color:#dce3ed;font:13px/1.7 Tahoma}.smallbtn{padding:7px 10px;font-size:12px}.empty{text-align:center;color:var(--muted);padding:28px}footer{text-align:center;color:#8290a4;padding:28px;font-size:12px}a{color:#ff9aaa}
+@media(max-width:600px){.top{padding:12px}.top small{display:none}.section{padding:14px}.statgrid{grid-template-columns:1fr 1fr}.actions{flex-direction:column}.hero{padding-top:28px}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./config.js"></script>
 </head>
 <body>
-
-<header>
-<h1>Smart Study Tool</h1>
-<p>Learn smarter. Remember more. Achieve your goals.</p>
-<nav>
-<button onclick="showSection('quiz')">Quiz</button>
-<button onclick="showSection('flashcards')">Flashcards</button>
-<button onclick="showSection('notes')">My Notes</button>
-</nav>
-</header>
-
-<main>
-<section id="quiz" class="card">
-<h2>Knowledge Quiz</h2>
-<p id="question"></p>
-<div id="options"></div>
-<p id="feedback"></p>
-<p>Score: <span id="score">0</span></p>
-<button onclick="nextQuestion()">Next Question</button>
+<header class="top"><div><div class="logo"><span>V</span>EXOO</div><small>WEB STUDIO · Build • Design • Grow</small></div><div class="top-actions"><button class="btn ghost" id="langBtn">العربية / Français</button></div></header>
+<main class="wrap" id="clientView">
+<div class="hero"><span class="pill" data-ar="استمارة طلب موقع إلكتروني" data-fr="Brief de création de site web">استمارة طلب موقع إلكتروني</span><h1 data-ar="خلّي فكرتك تولّي موقع حقيقي" data-fr="Transformez votre idée en site web">خلّي فكرتك تولّي موقع حقيقي</h1><p data-ar="جاوب على الأسئلة بالتفصيل، باش نفهموا مشروعك ونحضّرولك الموقع المناسب." data-fr="Répondez aux questions pour définir précisément votre futur site web.">جاوب على الأسئلة بالتفصيل، باش نفهموا مشروعك ونحضّرولك الموقع المناسب.</p></div>
+<div class="steps"><i class="step active"></i><i class="step active"></i><i class="step active"></i><i class="step active"></i><i class="step active"></i></div>
+<form id="brief">
+<section class="section"><h2 data-ar="1. معلوماتك ومعلومات المشروع" data-fr="1. Vos coordonnées et votre projet">1. معلوماتك ومعلومات المشروع</h2><div class="grid">
+<div class="field"><label data-ar="اسمك الكامل *" data-fr="Nom complet *">اسمك الكامل *</label><input name="اسم العميل" required placeholder="..."></div>
+<div class="field"><label data-ar="اسم المشروع / الشركة *" data-fr="Nom du projet / entreprise *">اسم المشروع / الشركة *</label><input name="اسم المشروع" required></div>
+<div class="field"><label data-ar="البريد الإلكتروني *" data-fr="E-mail *">البريد الإلكتروني *</label><input name="البريد الإلكتروني" type="email" required></div>
+<div class="field"><label data-ar="الهاتف أو WhatsApp" data-fr="Téléphone ou WhatsApp">الهاتف أو WhatsApp</label><input name="الهاتف"></div>
+<div class="field"><label data-ar="البلد والمدينة" data-fr="Pays et ville">البلد والمدينة</label><input name="الموقع"></div>
+<div class="field"><label data-ar="مجال النشاط" data-fr="Secteur d'activité">مجال النشاط</label><input name="مجال النشاط" placeholder="ملابس، مطعم، خدمات..."></div>
+</div></section>
+<section class="section"><h2 data-ar="2. شنوّة نوع الموقع اللي تحتاجو؟" data-fr="2. Quel type de site souhaitez-vous ?">2. شنوّة نوع الموقع اللي تحتاجو؟</h2><div class="options">
+<label class="opt"><input type="radio" name="نوع الموقع" value="متجر إلكتروني" required>متجر إلكتروني / E-commerce</label><label class="opt"><input type="radio" name="نوع الموقع" value="شركة وخدمات">شركة / Entreprise</label><label class="opt"><input type="radio" name="نوع الموقع" value="مطعم ومقهى">مطعم / Restaurant</label><label class="opt"><input type="radio" name="نوع الموقع" value="ملابس وموضة">ملابس / Fashion</label><label class="opt"><input type="radio" name="نوع الموقع" value="Portfolio">Portfolio شخصي</label><label class="opt"><input type="radio" name="نوع الموقع" value="عقارات">عقارات / Immobilier</label><label class="opt"><input type="radio" name="نوع الموقع" value="حجز مواعيد">حجز مواعيد / Réservation</label><label class="opt"><input type="radio" name="نوع الموقع" value="منصة تعليمية">منصة تعليمية</label><label class="opt"><input type="radio" name="نوع الموقع" value="موقع إخباري أو مدونة">مدونة / Blog</label><label class="opt"><input type="radio" name="نوع الموقع" value="موقع مخصص آخر">فكرة أخرى</label></div>
+<div class="field" style="margin-top:12px"><label>اشرح شنوّة يقدّم مشروعك بالضبط / Décrivez votre activité</label><textarea name="وصف المشروع" placeholder="شنوّة تبيع أو تقدّم؟ شكون حرفاؤك؟"></textarea></div>
 </section>
-
-<section id="flashcards" class="card" style="display:none">
-<h2>Flashcards</h2>
-<p id="flashQuestion"></p>
-<button onclick="reveal()">Reveal Answer</button>
-<p id="flashAnswer"></p>
-<button onclick="nextFlashcard()">Next Card</button>
-</section>
-
-<section id="notes" class="card" style="display:none">
-<h2>My Study Notes</h2>
-<input id="noteTitle" placeholder="Note title">
-<input id="noteContent" placeholder="Write your notes here">
-<button onclick="saveNote()">Save Note</button>
-<div id="savedNotes"></div>
-</section>
+<section class="section"><h2>3. اختار تصميم الموقع / Choisissez le style visuel</h2><p class="sub">اختار النموذج الأقرب لذوقك، تنجم تزيد تفسّر في الملاحظات.</p><div class="styles">
+<label class="style"><div class="thumb t1"><small>VEXOO · STUDIO</small><b>NEW<br>COLLECTION</b><small>Clean minimal · clair</small></div><input type="radio" name="ستايل التصميم" value="بسيط وعصري / Clean minimal"><span class="style-title">بسيط وعصري<small>Clean & minimal</small></span></label>
+<label class="style"><div class="thumb t2"><small>VEXOO · DIGITAL</small><b>DRIVE<br>THE FUTURE</b><small>Dark cinematic</small></div><input type="radio" name="ستايل التصميم" value="داكن وسينمائي / Dark cinematic"><span class="style-title">داكن وسينمائي<small>Dark cinematic</small></span></label>
+<label class="style"><div class="thumb t3"><small>VEXOO · STREET</small><b>STREET<br>WEAR</b><small>Bold graphic</small></div><input type="radio" name="ستايل التصميم" value="جريء وألوان قوية / Bold graphic"><span class="style-title">جريء وألوان قوية<small>Bold & graphic</small></span></label>
+<label class="style"><div class="thumb t4"><small>YOUR BUSINESS</small><b>GROW<br>WITH US</b><small>Corporate modern</small></div><input type="radio" name="ستايل التصميم" value="شركة عصرية / Corporate"><span class="style-title">شركة عصرية<small>Corporate moderne</small></span></label>
+<label class="style"><div class="thumb t5"><small>ATELIER · PREMIUM</small><b>TIMELESS<br>DETAILS</b><small>Luxury elegant</small></div><input type="radio" name="ستايل التصميم" value="فاخر وأنيق / Luxury"><span class="style-title">فاخر وأنيق<small>Premium & luxury</small></span></label>
+<label class="style"><div class="thumb t6"><small>GOOD VIBES</small><b>FEEL<br>AT HOME</b><small>Soft friendly</small></div><input type="radio" name="ستايل التصميم" value="ناعم ومريح / Soft friendly"><span class="style-title">ناعم ومريح<small>Soft & friendly</small></span></label>
+<label class="style"><div class="thumb t7"><small>LEVEL UP</small><b>PLAY<br>BIGGER</b><small>Retro digital</small></div><input type="radio" name="ستايل التصميم" value="Retro digital"><span class="style-title">ريترو رقمي<small>Retro digital</small></span></label>
+<label class="style"><div class="thumb t8"><small>MODERN ARCHITECTURE</small><b>DESIGN<br>YOUR SPACE</b><small>Structured modern</small></div><input type="radio" name="ستايل التصميم" value="هندسي ومنظم / Modern structured"><span class="style-title">هندسي ومنظم<small>Moderne & structuré</small></span></label>
+</div><div class="grid" style="margin-top:13px"><div class="field"><label>ألوانك المفضلة / Couleurs préférées</label><input name="الألوان" placeholder="مثال: أسود وأحمر وأبيض"></div><div class="field"><label>مظهر الموقع / Thème</label><select name="المظهر"><option value="">اختر / Choisir</option><option>فاتح / Clair</option><option>داكن / Sombre</option><option>الاثنين / Les deux</option></select></div></div></section>
+<section class="section"><h2>4. شنوّة تحب الزائر يعمل في الموقع؟ / Que doit faire le visiteur ?</h2><div class="options">
+<label class="opt"><input type="checkbox" name="أهداف الزائر" value="يشري منتج">يشري / Acheter</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يحجز موعد">يحجز موعد / Réserver</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يطلب عرض سعر">يطلب عرض سعر / Devis</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يتصل بيا">يتصل بيا / Contacter</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يسجل حساب">يعمل حساب / S'inscrire</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يتابع طلبه">يتابع طلبه / Suivre commande</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يشوف أعمالي">يشوف أعمالي / Voir portfolio</label><label class="opt"><input type="checkbox" name="أهداف الزائر" value="يقرا محتوى">يقرا محتوى / Lire</label></div></section>
+<section class="section"><h2>5. الصفحات المطلوبة / Pages souhaitées</h2><div class="options">
+<label class="opt"><input type="checkbox" name="الصفحات" value="الرئيسية">الرئيسية / Accueil</label><label class="opt"><input type="checkbox" name="الصفحات" value="من نحن">من نحن / À propos</label><label class="opt"><input type="checkbox" name="الصفحات" value="الخدمات">الخدمات / Services</label><label class="opt"><input type="checkbox" name="الصفحات" value="المتجر والمنتجات">المتجر / Boutique</label><label class="opt"><input type="checkbox" name="الصفحات" value="تفاصيل المنتج">تفاصيل المنتج</label><label class="opt"><input type="checkbox" name="الصفحات" value="السلة والدفع">السلة والدفع / Panier</label><label class="opt"><input type="checkbox" name="الصفحات" value="اتصل بنا">اتصل بنا / Contact</label><label class="opt"><input type="checkbox" name="الصفحات" value="الأسئلة الشائعة">FAQ</label><label class="opt"><input type="checkbox" name="الصفحات" value="المدونة">Blog</label><label class="opt"><input type="checkbox" name="الصفحات" value="تسجيل الدخول">تسجيل الدخول</label><label class="opt"><input type="checkbox" name="الصفحات" value="لوحة تحكم العميل">مساحة العميل</label><label class="opt"><input type="checkbox" name="الصفحات" value="صفحات أخرى">صفحات أخرى</label></div></section>
+<section class="section"><h2>6. الخصائص والوظائف / Fonctionnalités</h2><div class="options">
+<label class="opt"><input type="checkbox" name="الخصائص" value="بحث">بحث / Recherche</label><label class="opt"><input type="checkbox" name="الخصائص" value="فلاتر حسب السعر والتصنيف">فلاتر / Filtres</label><label class="opt"><input type="checkbox" name="الخصائص" value="سلة شراء">سلة شراء / Panier</label><label class="opt"><input type="checkbox" name="الخصائص" value="حسابات مستخدمين">حسابات / Comptes</label><label class="opt"><input type="checkbox" name="الخصائص" value="لوحة إدارة">لوحة إدارة / Admin</label><label class="opt"><input type="checkbox" name="الخصائص" value="إدارة المنتجات والمخزون">إدارة المخزون</label><label class="opt"><input type="checkbox" name="الخصائص" value="حجز مواعيد">حجز / Réservation</label><label class="opt"><input type="checkbox" name="الخصائص" value="دفع إلكتروني">دفع إلكتروني</label><label class="opt"><input type="checkbox" name="الخصائص" value="الدفع عند الاستلام">الدفع عند الاستلام</label><label class="opt"><input type="checkbox" name="الخصائص" value="تقييمات العملاء">تقييمات / Avis</label><label class="opt"><input type="checkbox" name="الخصائص" value="دردشة WhatsApp">WhatsApp</label><label class="opt"><input type="checkbox" name="الخصائص" value="إشعارات">إشعارات / Notifications</label><label class="opt"><input type="checkbox" name="الخصائص" value="تتبع الطلبات">تتبع الطلبات</label><label class="opt"><input type="checkbox" name="الخصائص" value="لغات متعددة">متعدد اللغات</label><label class="opt"><input type="checkbox" name="الخصائص" value="SEO">SEO / Google</label><label class="opt"><input type="checkbox" name="الخصائص" value="إحصائيات">إحصائيات / Analytics</label></div></section>
+<section class="section"><h2>7. تفاصيل المتجر (إذا ينطبق) / Détails e-commerce</h2><div class="grid">
+<div class="field"><label>شنوّة تبيع؟ / Produits</label><input name="المنتجات" placeholder="مثال: ملابس، إلكترونيات..."></div><div class="field"><label>عدد المنتجات في البداية</label><select name="عدد المنتجات"><option value="">اختر</option><option>1–10</option><option>10–50</option><option>50–200</option><option>أكثر من 200</option><option>موش متجر</option></select></div>
+<div class="field"><label>مناطق التوصيل</label><input name="التوصيل" placeholder="كل تونس / ولايات محددة..."></div><div class="field"><label>طريقة الدفع</label><select name="طريقة الدفع"><option value="">اختر</option><option>الدفع عند الاستلام</option><option>بطاقة بنكية</option><option>e-Dinar</option><option>أكثر من طريقة</option><option>موش متجر</option></select></div></div></section>
+<section class="section"><h2>8. المحتوى والهوية / Contenu & identité</h2><div class="grid">
+<div class="field"><label>هل عندك Logo؟</label><select name="الشعار"><option value="">اختر</option><option>نعم، جاهز</option><option>لا، نحتاج Logo</option><option>نحب نطوّر الموجود</option></select></div>
+<div class="field"><label>هل عندك صور ومحتوى؟</label><select name="المحتوى"><option value="">اختر</option><option>كل شيء جاهز</option><option>عندي بعض الصور والنصوص</option><option>نحتاج مساعدتكم في المحتوى</option></select></div>
+<div class="field"><label>لغات الموقع</label><select name="اللغات"><option value="">اختر</option><option>العربية</option><option>Français</option><option>العربية والفرنسية</option><option>العربية والفرنسية والإنجليزية</option><option>الإنجليزية</option></select></div>
+<div class="field"><label>رابط موقع يعجبك (اختياري)</label><input name="مواقع مرجعية" placeholder="https://..."></div></div></section>
+<section class="section"><h2>9. الميزانية والموعد / Budget & délai</h2><div class="grid">
+<div class="field"><label>ميزانيتك بالدينار التونسي * / Budget en TND *</label><select name="الميزانية" required><option value="">اختر / Choisir</option><option>أقل من 200 د.ت</option><option>200–500 د.ت</option><option>500–1000 د.ت</option><option>1000–2000 د.ت</option><option>2000–4000 د.ت</option><option>أكثر من 4000 د.ت</option><option>نحب نناقش الميزانية</option></select></div>
+<div class="field"><label>الحد الأقصى للميزانية (اختياري)</label><input name="الحد الأقصى بالدينار" placeholder="مثال: 800 TND"></div>
+<div class="field"><label>وقت التسليم / Délai</label><select name="موعد التسليم"><option value="">اختر</option><option>في أقرب وقت</option><option>أسبوعين</option><option>شهر</option><option>شهرين أو أكثر</option><option>مرن</option></select></div>
+<div class="field"><label>هل تحتاج صيانة بعد التسليم؟</label><select name="الصيانة"><option value="">اختر</option><option>نعم</option><option>لا</option><option>نحب نعرف التفاصيل</option></select></div></div></section>
+<section class="section"><h2>10. فسّر فكرتك بالتفصيل / Décrivez votre idée</h2><div class="field"><label>شنوّة أهم حاجة لازم تكون في الموقع؟ شنوّة ما تحبّش؟ أي تفاصيل أخرى؟</label><textarea name="ملاحظات وتفاصيل دقيقة" required placeholder="اكتب فكرتك، طريقة الخدمة، أمثلة، أي تفاصيل مهمة..."></textarea></div></section>
+<div class="actions"><span class="muted">* أسئلة إجبارية</span><button class="btn red" type="submit">إرسال الطلب / Envoyer la demande →</button></div>
+</form><div id="thanks" class="notice hide">تم حفظ الطلب في هذه النسخة التجريبية. شكراً على ثقتك في VEXOO.</div>
 </main>
 
-<footer>Smart Study Tool © 2026</footer>
-
+<footer>VEXOO Web Studio · Your vision, our creation</footer>
 <script>
-const questions=[
-{q:"Which molecule carries genetic information?",a:["DNA","Glucose","Water","Protein"],c:0},
-{q:"What is the capital of France?",a:["Rome","Paris","Madrid","Berlin"],c:1},
-{q:"What is 12 × 8?",a:["84","88","96","108"],c:2},
-{q:"Which organelle produces most cellular ATP?",a:["Nucleus","Ribosome","Mitochondrion","Golgi apparatus"],c:2},
-{q:"What does HTML stand for?",a:["HyperText Markup Language","High Transfer Machine Language","Home Tool Markup Language","Hyperlink Text Main Language"],c:0}
-];
 
-let index=0,score=0,answered=false;
+let lang='ar';
+const configured=()=>/^https?:\/\//.test(SUPABASE_URL) && !SUPABASE_URL.includes('PASTE_') && !SUPABASE_ANON_KEY.includes('PASTE_');
+const supabaseClient=(configured() && window.supabase)?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+const $=s=>document.querySelector(s);
+function formData(){
+ const fd=new FormData($('#brief')), out={};
+ for(const [k,v] of fd.entries()){if(out[k])out[k]+='، '+v;else out[k]=v}
+ return out;
+}
+$('#brief').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!supabaseClient){alert('يلزم إعداد Supabase أولاً. راجع README_AR.md.');return}
+ const btn=$('#brief button[type="submit"]');
+ btn.disabled=true; const original=btn.textContent; btn.textContent='جاري إرسال الطلب...';
+ try{
+  const {error}=await supabaseClient.from('orders').insert({answers:formData()});
+  if(error)throw error;
+  $('#thanks').classList.remove('hide'); $('#brief').reset();
+  $('#thanks').scrollIntoView({behavior:'smooth'});
+ }catch(err){alert('لم يتم إرسال الطلب: '+(err.message||'خطأ غير معروف'))}
+ finally{btn.disabled=false;btn.textContent=original}
+});
+$('#langBtn').onclick=()=>{
+ lang=lang==='ar'?'fr':'ar';
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-ar]').forEach(el=>{el.textContent=el.dataset[lang]||el.dataset.ar});
+ $('#langBtn').textContent=lang==='ar'?'العربية / Français':'Français / العربية';
+};
 
-function loadQuestion(){
- answered=false;
- const q=questions[index];
- document.getElementById("question").textContent=
- (index+1)+". "+q.q;
- document.getElementById("feedback").textContent="";
- const box=document.getElementById("options");
- box.innerHTML="";
- q.a.forEach((answer,i)=>{
-  const btn=document.createElement("button");
-  btn.className="option";
-  btn.textContent=answer;
-  btn.onclick=()=>checkAnswer(i);
-  box.appendChild(btn);
- });
-}
-function checkAnswer(i){
- if(answered)return;
- answered=true;
- if(i===questions[index].c){
-  score++;
-  document.getElementById("feedback").textContent="Correct! Well done!";
- }else{
-  document.getElementById("feedback").textContent=
-  "Not quite. Correct answer: "+questions[index].a[questions[index].c];
- }
- document.getElementById("score").textContent=score;
-}
-function nextQuestion(){
- index=(index+1)%questions.length;
- if(index===0)score=0;
- document.getElementById("score").textContent=score;
- loadQuestion();
-}
-const flashcards=[
-{q:"What is DNA?",a:"DNA is the molecule that stores genetic information."},
-{q:"What is photosynthesis?",a:"The process by which plants use light to produce organic matter."},
-{q:"What is an allele?",a:"An alternative version of a gene."}
-];
-let flashIndex=0;
-function loadFlash(){
- document.getElementById("flashQuestion").textContent=flashcards[flashIndex].q;
- document.getElementById("flashAnswer").style.display="none";
- document.getElementById("flashAnswer").textContent=flashcards[flashIndex].a;
-}
-function reveal(){
- document.getElementById("flashAnswer").style.display="block";
-}
-function nextFlashcard(){
- flashIndex=(flashIndex+1)%flashcards.length;
- loadFlash();
-}
-function showSection(id){
- ["quiz","flashcards","notes"].forEach(s=>{
-  document.getElementById(s).style.display=s===id?"block":"none";
- });
-}
-function saveNote(){
- const title=document.getElementById("noteTitle").value.trim();
- const content=document.getElementById("noteContent").value.trim();
- if(!title||!content)return alert("Please enter a title and note.");
- const div=document.createElement("div");
- div.className="card";
- const h=document.createElement("h3");
- h.textContent=title;
- const p=document.createElement("p");
- p.textContent=content;
- div.append(h,p);
- document.getElementById("savedNotes").appendChild(div);
- document.getElementById("noteTitle").value="";
- document.getElementById("noteContent").value="";
-}
-loadQuestion();
-loadFlash();
-</script>
-</body>
-</html>
+</script></body></html>

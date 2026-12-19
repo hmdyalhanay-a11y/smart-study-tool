@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>VEXOO Admin</title>
+<link rel="stylesheet" href="./admin.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../config.js"></script>
+</head><body>
+<div id="login" class="login-wrap"><form id="loginForm" class="login-card">
+<div class="brand"><span>V</span>EXOO <small>ADMIN</small></div><h1>Espace privé</h1><p>Connectez-vous avec votre compte administrateur autorisé.</p>
+<label>Email<input id="email" type="email" autocomplete="username" value="hmdyalhanay@gmail.com" required></label>
+<label>Mot de passe<input id="password" type="password" autocomplete="current-password" required></label>
+<button class="primary" type="submit">Se connecter</button><div id="loginMsg" class="message" role="alert"></div>
+</form></div>
+<div id="app" class="shell hidden">
+<aside class="sidebar"><div class="brand"><span>V</span>EXOO <small>ADMIN</small></div>
+<nav><a href="#dashboard" data-nav="dashboard" class="active">Vue d'ensemble</a><a href="#orders" data-nav="orders">Demandes <b id="newBadge">0</b></a></nav>
+<div class="side-bottom"><small id="adminEmail"></small><button id="logout" class="ghost">Déconnexion</button><a href="../" class="back">← Site public</a></div></aside>
+<main class="main"><header class="topbar"><div><div class="eyebrow">VEXOO · ESPACE PRIVÉ</div><h1 id="pageTitle">Vue d'ensemble</h1></div><button id="refresh" class="ghost">Actualiser</button></header>
+<section id="dashboardView"><div class="stats">
+<article class="stat"><span>Total des demandes</span><strong id="total">—</strong></article>
+<article class="stat"><span>Nouvelles</span><strong id="newCount">—</strong></article>
+<article class="stat"><span>Confirmées</span><strong id="confirmed">—</strong></article>
+<article class="stat"><span>En cours</span><strong id="working">—</strong></article>
+<article class="stat"><span>Terminées</span><strong id="done">—</strong></article>
+<article class="stat"><span>Annulées</span><strong id="cancelled">—</strong></article></div>
+<div class="panel"><div class="panel-head"><h2>Demandes récentes</h2><a href="#orders">Voir tout →</a></div><div id="recent" class="table-wrap"></div></div>
+</section>
+<section id="ordersView" class="hidden"><div class="toolbar"><input id="search" placeholder="Rechercher nom, téléphone, email ou numéro…"><select id="filter"><option value="all">Tous les statuts</option><option value="new">Nouveau</option><option value="confirmed">Confirmé</option><option value="preparing">En préparation</option><option value="shipped">Expédié</option><option value="delivered">Livré</option><option value="cancelled">Annulé</option></select><button id="csv" class="ghost">Exporter CSV</button><button id="json" class="ghost">Exporter JSON</button></div><div class="panel"><div id="ordersTable" class="table-wrap"></div></div></section>
+</main></div>
+<div id="detail" class="drawer-backdrop hidden"><section class="drawer"><div class="drawer-head"><div><div class="eyebrow">FICHE DEMANDE</div><h2 id="detailTitle">Détail</h2></div><button id="closeDetail" class="ghost">✕</button></div><div id="detailBody"></div>
+<div class="detail-actions"><label>Statut<select id="detailStatus"><option value="new">Nouveau</option><option value="confirmed">Confirmé</option><option value="preparing">En préparation</option><option value="shipped">Expédié</option><option value="delivered">Livré</option><option value="cancelled">Annulé</option></select></label><button id="saveStatus" class="primary">Enregistrer le statut</button><button id="deleteOrder" class="danger">Supprimer la demande</button></div><div id="detailMsg" class="message"></div></section></div>
+<script src="./admin.js"></script></body></html>
